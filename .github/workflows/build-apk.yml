@@ -29,11 +29,11 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Set up Android SDK (API 35)
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK Platform 35 & Build-Tools
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Accept licenses & install Android SDK Platform 35
+        run: |
+          SDKMANAGER="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Setup Gradle cache
         uses: gradle/actions/setup-gradle@v4
