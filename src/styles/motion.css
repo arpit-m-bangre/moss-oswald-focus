@@ -1,0 +1,247 @@
+/* Oswald · Focus (Moss) — GPU-Only Motion System
+ * Strictly animates `transform` and `opacity` ONLY.
+ * Zero animating `filter: blur()`, `box-shadow`, or layout properties.
+ */
+
+@keyframes fog-drift {
+  0% {
+    transform: translate3d(-4%, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(4%, -1.5%, 0) scale(1.03);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(-4%, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+}
+
+@keyframes fog-drift-slow {
+  0% {
+    transform: translate3d(3%, 0, 0) scale(1.02);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate3d(-3%, 1.2%, 0) scale(1);
+    opacity: 0.62;
+  }
+  100% {
+    transform: translate3d(3%, 0, 0) scale(1.02);
+    opacity: 0.42;
+  }
+}
+
+@keyframes sunbeam-bloom {
+  0%,
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+    opacity: 0.34;
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1%, 1%, 0);
+    opacity: 0.58;
+  }
+}
+
+@keyframes lantern-warmth {
+  0%,
+  100% {
+    transform: scale(0.98);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.78;
+  }
+}
+
+@keyframes firefly-float {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.85);
+    opacity: 0.15;
+  }
+  30% {
+    opacity: 0.85;
+  }
+  55% {
+    transform: translate3d(8px, -14px, 0) scale(1.05);
+    opacity: 0.65;
+  }
+  80% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translate3d(-4px, -22px, 0) scale(0.85);
+    opacity: 0.12;
+  }
+}
+
+/* 12-second calm breathing loop: 4s inhale / 4s hold / 4s exhale */
+@keyframes breath-cycle {
+  0% {
+    transform: scale(0.84);
+    opacity: 0.72;
+  }
+  33.333% {
+    transform: scale(1.12);
+    opacity: 0.96;
+  }
+  66.666% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.84);
+    opacity: 0.72;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translate3d(0, 16px, 0) scale(0.985);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes sheet-out {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translate3d(0, 12px, 0) scale(0.985);
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Utility classes */
+.animate-fog-drift {
+  animation: fog-drift 22s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-fog-drift-slow {
+  animation: fog-drift-slow 30s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-sunbeam-bloom {
+  animation: sunbeam-bloom 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-lantern-warmth {
+  animation: lantern-warmth 6.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-firefly-float {
+  animation: firefly-float 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-breath-cycle {
+  animation: breath-cycle 12s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-sheet-in {
+  animation: sheet-in 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-sheet-out {
+  animation: sheet-out 200ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-fade-in {
+  animation: fade-in 220ms ease-out forwards;
+}
+
+.animate-fade-out {
+  animation: fade-out 180ms ease-in forwards;
+}
+
+/* Reduced motion: OS preference OR manual `.reduce-motion` toggle */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fog-drift,
+  .animate-fog-drift-slow,
+  .animate-sunbeam-bloom,
+  .animate-lantern-warmth,
+  .animate-firefly-float,
+  .animate-breath-cycle {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .animate-sheet-in,
+  .animate-sheet-out,
+  .animate-fade-in,
+  .animate-fade-out {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transform: none !important;
+    will-change: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.reduce-motion .animate-fog-drift,
+.reduce-motion .animate-fog-drift-slow,
+.reduce-motion .animate-sunbeam-bloom,
+.reduce-motion .animate-lantern-warmth,
+.reduce-motion .animate-firefly-float,
+.reduce-motion .animate-breath-cycle {
+  animation: none !important;
+  transform: none !important;
+  will-change: auto;
+}
+
+.reduce-motion .animate-sheet-in,
+.reduce-motion .animate-sheet-out,
+.reduce-motion .animate-fade-in,
+.reduce-motion .animate-fade-out {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transform: none !important;
+  will-change: auto;
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Minimal monochrome bowler-hat silhouette for Android status bar -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M6,13.5 C6,8.8 8.7,5.5 12,5.5 C15.3,5.5 18,8.8 18,13.5 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M2.5,14.8 C2.5,13.7 3.4,13.2 4.5,13.2 L19.5,13.2 C20.6,13.2 21.5,13.7 21.5,14.8 C21.5,16 20.4,16.8 19,16.8 L5,16.8 C3.6,16.8 2.5,16 2.5,14.8 Z" />
+</vector>

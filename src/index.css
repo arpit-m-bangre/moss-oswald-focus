@@ -1,0 +1,181 @@
+@import './styles/tokens.css';
+@import './styles/motion.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    font-size: 16px;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: clip;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 260ms ease, color 260ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    color: var(--text-primary);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+}
+
+@layer components {
+  .glass-surface {
+    background-color: var(--bg-glass);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--border-soft);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .glass-pill {
+    background-color: var(--bg-glass-pill);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--border-soft);
+    box-shadow: var(--shadow-pill);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass-surface,
+    .glass-pill {
+      background-color: var(--bg-glass-fallback);
+    }
+  }
+
+  .timer-digits {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Tactile pill range slider (>= 44px hit height, CSS var tokens only) */
+  .moss-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 44px;
+    background: transparent;
+    cursor: pointer;
+    touch-action: pan-y;
+  }
+
+  .moss-slider:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    border-radius: var(--radius-pill);
+  }
+
+  .moss-slider::-webkit-slider-runnable-track {
+    height: 16px;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(
+      90deg,
+      var(--slider-fill, var(--accent-sage)) 0%,
+      var(--slider-fill, var(--accent-sage)) var(--slider-percent, 0%),
+      var(--bg-canvas) var(--slider-percent, 0%),
+      var(--bg-canvas) 100%
+    );
+    border: 1px solid var(--border-soft);
+  }
+
+  .moss-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 28px;
+    width: 28px;
+    margin-top: -7px;
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-surface);
+    border: 3px solid var(--slider-fill, var(--accent-sage));
+    box-shadow: var(--shadow-pill);
+    transition: transform 140ms ease;
+  }
+
+  .moss-slider:active::-webkit-slider-thumb {
+    transform: scale(1.08);
+  }
+
+  .moss-slider::-moz-range-track {
+    height: 16px;
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-canvas);
+    border: 1px solid var(--border-soft);
+  }
+
+  .moss-slider::-moz-range-progress {
+    height: 16px;
+    border-radius: var(--radius-pill);
+    background-color: var(--slider-fill, var(--accent-sage));
+  }
+
+  .moss-slider::-moz-range-thumb {
+    height: 28px;
+    width: 28px;
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-surface);
+    border: 3px solid var(--slider-fill, var(--accent-sage));
+    box-shadow: var(--shadow-pill);
+    transition: transform 140ms ease;
+  }
+
+  .moss-slider:active::-moz-range-thumb {
+    transform: scale(1.08);
+  }
+
+  .moss-slider-muted {
+    opacity: 0.55;
+  }
+}
+
+@layer utilities {
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .min-h-dvh-safe {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}

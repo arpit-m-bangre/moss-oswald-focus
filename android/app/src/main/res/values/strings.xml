@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Oswald Focus</string>
+    <string name="title_activity_main">Oswald Focus</string>
+    <string name="package_name">app.oswald.focus</string>
+    <string name="custom_url_scheme">app.oswald.focus</string>
+</resources>
