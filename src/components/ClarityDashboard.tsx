@@ -191,7 +191,7 @@ function ClarityDashboardInner({
   return (
     <section
       aria-labelledby={headingId}
-      className="mx-auto flex min-h-[100dvh] w-full max-w-md flex-col gap-4 px-4 pt-[max(0.875rem,env(safe-area-inset-top,0px))] pb-[calc(env(safe-area-inset-bottom,0px)+6.5rem)]"
+      className="mx-auto flex min-h-[100dvh] w-full max-w-md flex-col gap-4 px-4 pt-[max(0.875rem,env(safe-area-inset-top,0px))] pb-[calc(env(safe-area-inset-bottom,0px)+6.5rem)] md:max-w-[920px] md:px-6 md:pt-24 md:pb-12"
     >
       {/* Header: today · clarity + Settings gear */}
       <header className="flex items-center justify-between gap-3">
@@ -211,7 +211,7 @@ function ClarityDashboardInner({
           type="button"
           onClick={onOpenSettings}
           aria-label="Open settings"
-          className="glass-pill flex h-11 w-11 min-h-touch min-w-touch shrink-0 items-center justify-center rounded-pill text-ink transition-transform active:scale-95"
+          className="glass-pill flex h-11 w-11 min-h-touch min-w-touch shrink-0 items-center justify-center rounded-pill text-ink transition-transform active:scale-95 md:hidden"
         >
           <Settings className="h-[18px] w-[18px]" aria-hidden="true" />
         </button>

@@ -3,6 +3,7 @@ import {
   BREATH_MODE_IDS,
   CHARM_IDS,
   COPY,
+  DESKTOP_LAYOUT_MODES,
   ENERGY_LEVELS,
   SESSION_MODES,
   TAGS,
@@ -14,6 +15,7 @@ import type {
   BreathMode,
   CharmId,
   CharmUnlock,
+  DesktopLayoutMode,
   EnergyLevel,
   ParkedThought,
   SessionEntry,
@@ -184,6 +186,7 @@ function parseSettings(raw: unknown): AppSettings | null {
     returnGuardEnabled,
     trustReminderEnabled,
     dailyGoalMinutes,
+    desktopLayout,
   } = raw;
 
   if (theme !== 'light' && theme !== 'dark') return null;
@@ -205,6 +208,13 @@ function parseSettings(raw: unknown): AppSettings | null {
     (typeof dailyGoalMinutes !== 'number' ||
       !Number.isFinite(dailyGoalMinutes) ||
       dailyGoalMinutes <= 0)
+  ) {
+    return null;
+  }
+
+  if (
+    desktopLayout !== undefined &&
+    !isInList<DesktopLayoutMode>(desktopLayout, DESKTOP_LAYOUT_MODES)
   ) {
     return null;
   }
@@ -231,6 +241,10 @@ function parseSettings(raw: unknown): AppSettings | null {
 
   if (dailyGoalMinutes !== undefined) {
     parsedSettings.dailyGoalMinutes = dailyGoalMinutes;
+  }
+
+  if (desktopLayout !== undefined) {
+    parsedSettings.desktopLayout = desktopLayout;
   }
 
   return parsedSettings;

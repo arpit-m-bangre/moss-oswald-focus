@@ -11,6 +11,9 @@ import {
 } from './components/ArriveSetup';
 import { BottomPillNav, type NavTab } from './components/BottomPillNav';
 import { ClarityDashboard } from './components/ClarityDashboard';
+import { DesktopBentoWorkspace } from './components/DesktopBentoWorkspace';
+import { DesktopFocusSanctuary } from './components/DesktopFocusSanctuary';
+import { DesktopTopBar } from './components/DesktopTopBar';
 import {
   MemoryCompleteModal,
   type MemoryCompleteSavePayload,
@@ -35,6 +38,7 @@ import {
 import { useBackButton } from './hooks/useBackButton';
 import type { BreathPhase } from './hooks/useBreathCycle';
 import { useHaptics } from './hooks/useHaptics';
+import { useMediaQuery } from './hooks/useMediaQuery';
 import { useSoundMixer } from './hooks/useSoundMixer';
 import { useTimer, type TimerFinishResult } from './hooks/useTimer';
 import { useVisibilityGuard } from './hooks/useVisibilityGuard';
@@ -57,6 +61,7 @@ import {
 import type {
   AppStateData,
   BreathMode,
+  DesktopLayoutMode,
   EnergyLevel,
   SessionMode,
   SoundLevels,
@@ -136,6 +141,9 @@ export default function App() {
   appDataRef.current = appData;
 
   const { theme, reducedMotion, soundLevels } = appData.settings;
+  const isDesktop = useMediaQuery('(min-width: 768px)');
+  const desktopLayout: DesktopLayoutMode =
+    appData.settings.desktopLayout ?? 'sanctuary';
   const dailyGoalMinutes =
     appData.settings.dailyGoalMinutes ?? DEFAULT_DAILY_GOAL_MINUTES;
 
@@ -632,6 +640,13 @@ export default function App() {
     handleUpdateSettings({ theme: theme === 'light' ? 'dark' : 'light' });
   }, [handleUpdateSettings, theme]);
 
+  const handleToggleDesktopLayout = useCallback(
+    (next: DesktopLayoutMode) => {
+      handleUpdateSettings({ desktopLayout: next });
+    },
+    [handleUpdateSettings],
+  );
+
   const handleMinutesChange = useCallback(
     (minutes: number) => {
       handleUpdateSettings({ defaultMinutes: minutes });
@@ -692,13 +707,118 @@ export default function App() {
     pendingMemory !== null ||
     guard.showReturnNudge;
 
+  // Desktop keyboard shortcuts (guarded outside inputs, textareas, modifiers, overlays).
+  useEffect(() => {
+    const isTypingTarget = (target: EventTarget | null): boolean => {
+      if (!(target instanceof HTMLElement)) return false;
+      const tag = target.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
+      if (target.isContentEditable) return true;
+      return (
+        target.closest('input, textarea, select, [contenteditable="true"]') !==
+        null
+      );
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (anyOverlayOpen || screen !== 'focus') return;
+      if (event.metaKey || event.ctrlKey || event.altKey || event.repeat) return;
+      if (isTypingTarget(event.target)) return;
+
+      if (event.code === 'Space' || event.key === ' ') {
+        event.preventDefault();
+        handleTogglePause();
+        return;
+      }
+
+      if (event.key.toLowerCase() === 'c') {
+        event.preventDefault();
+        handleOpenThought();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [anyOverlayOpen, handleOpenThought, handleTogglePause, screen]);
+
   const activeNavTab: NavTab = screen === 'moments' ? 'moments' : 'focus';
   const showBottomNav = screen === 'setup' || screen === 'moments';
 
   return (
     <div className="min-h-[100dvh] bg-canvas text-ink">
+      {isDesktop && (
+        <DesktopTopBar
+          theme={theme}
+          activeTab={activeNavTab}
+          layoutMode={desktopLayout}
+          soundOpen={soundSheetOpen}
+          onSelectFocus={handleSelectFocusNav}
+          onSelectSound={handleOpenSound}
+          onSelectMoments={handleSelectMomentsNav}
+          onToggleLayout={handleToggleDesktopLayout}
+          onToggleTheme={handleToggleTheme}
+          onOpenSettings={handleOpenSettings}
+        />
+      )}
+
       <main>
-        {screen === 'setup' && (
+        {isDesktop && (screen === 'setup' || screen === 'focus') && (
+          desktopLayout === 'bento' ? (
+            <DesktopBentoWorkspace
+              phase={screen}
+              theme={theme}
+              data={appData}
+              dailyGoalMinutes={dailyGoalMinutes}
+              defaultMinutes={appData.settings.defaultMinutes}
+              lastNextStep={setupIntention}
+              mode={timer.mode}
+              intention={activeSessionRef.current?.intention ?? ''}
+              remainingSeconds={timer.remainingSeconds}
+              elapsedSeconds={timer.elapsedSeconds}
+              progress={timer.progress}
+              isPaused={timer.isPaused}
+              soundLevels={soundLevels}
+              reducedMotion={reducedMotion}
+              onStart={startFocusSession}
+              onQuickStart={startFocusSession}
+              onArriveBreath={handleArriveBreath}
+              onMinutesChange={handleMinutesChange}
+              onTogglePause={handleTogglePause}
+              onFinishEarly={handleFinishEarly}
+              onChangeSoundChannel={setSoundChannel}
+              onToggleSoundMute={toggleSoundMute}
+              onOpenThought={handleOpenThought}
+              onSelectMoments={handleSelectMomentsNav}
+            />
+          ) : (
+            <DesktopFocusSanctuary
+              phase={screen}
+              theme={theme}
+              defaultMinutes={appData.settings.defaultMinutes}
+              lastNextStep={setupIntention}
+              mode={timer.mode}
+              intention={activeSessionRef.current?.intention ?? ''}
+              remainingSeconds={timer.remainingSeconds}
+              elapsedSeconds={timer.elapsedSeconds}
+              progress={timer.progress}
+              isPaused={timer.isPaused}
+              soundLevels={soundLevels}
+              reducedMotion={reducedMotion}
+              onStart={startFocusSession}
+              onQuickStart={startFocusSession}
+              onArriveBreath={handleArriveBreath}
+              onBadDay={handleBadDayStart}
+              onMinutesChange={handleMinutesChange}
+              onTogglePause={handleTogglePause}
+              onFinishEarly={handleFinishEarly}
+              onOpenSound={handleOpenSound}
+              onOpenThought={handleOpenThought}
+              onOpenUrgeWait={handleOpenUrgeFromFocus}
+            />
+          )
+        )}
+
+        {!isDesktop && screen === 'setup' && (
           <ArriveSetup
             theme={theme}
             onToggleTheme={handleToggleTheme}
@@ -713,7 +833,7 @@ export default function App() {
           />
         )}
 
-        {screen === 'focus' && (
+        {!isDesktop && screen === 'focus' && (
           <QuietFocus
             theme={theme}
             mode={timer.mode}
@@ -724,7 +844,7 @@ export default function App() {
             isPaused={timer.isPaused}
             soundLevels={soundLevels}
             reducedMotion={reducedMotion}
-            disableShortcuts={anyOverlayOpen}
+            disableShortcuts
             onTogglePause={handleTogglePause}
             onFinishEarly={handleFinishEarly}
             onOpenSound={handleOpenSound}
@@ -746,6 +866,9 @@ export default function App() {
             onComplete={handleBreathComplete}
             onSkip={handleBreathSkip}
             onBadDay={handleBadDayStart}
+            soundLevels={soundLevels}
+            defaultMinutes={appData.settings.defaultMinutes}
+            onOpenSound={handleOpenSound}
           />
         )}
 

@@ -20,8 +20,11 @@
 | 12 | `prompt-12.md` | Screen 4 — Clarity, Moments, Vault & Settings | `PASSED` | PASS | `logs/step-12.md` | Full App wired + dashboard/settings/nav, 87/87 tests |
 | 13 | `prompt-13.md` | Visual QA, A11y & React Performance Audit | `PASSED` | PASS | `logs/step-13.md` | 0 console/overflow/a11y bugs across 16 views, 536 KB dist |
 | 14 | `prompt-14.md` | Capacitor Android Integration & Native Assets | `PASSED` | PASS | `logs/step-14.md` | Cap 7.6.11, 6 plugins synced, minSdk 24, icon/splash |
-| 15 | `prompt-15.md` | Build APK & Prepare Manual Phone Checklist | `CI_READY` | ready | `logs/step-15-phone-checklist.md` | GitHub Actions workflow ready — push to build APK |
-| 16 | `prompt-16.md` | Phase 1 Freeze (after manual phone test passes) | `MANUAL_HOLD` | — | `logs/step-16.md` | Run after you test `.apk` on phone |
+| 15 | `prompt-15.md` | Build APK & Prepare Manual Phone Checklist | `PASSED` | PASS | `logs/step-15-phone-checklist.md` | APK installed & verified working on real Android phone! |
+| 16 | `prompt-16.md` | Phase 1 Freeze (after manual phone test passes) | `PASSED` | PASS | `logs/step-16.md` | Phase 1 frozen, README.md written, 0 leaks/secrets |
+| 17 | `prompt-17.md` | Phase 2 — Shared Core Boundary Check | `PASSED` | PASS | `logs/step-17.md` | Zero Capacitor leaks, chromeStorageAdapter ready |
+| 18 | `prompt-18.md` | Phase 2 — Web Desktop Views | `PASSED` | PASS | `logs/step-18.md` | Simple Sanctuary + Bento + shortcuts, mobile untouched |
+| 19 | `prompt-19.md` | Phase 2 — Browser Extension (MV3) | `PASSED` | PASS | `logs/step-19.md` | extension/dist built, strict MV3 CSP, 94/94 tests |
 
 ## Pre-Flight PC Tool Snapshot (2026-12-25)
 - `node`: `v24.13.1` ✅

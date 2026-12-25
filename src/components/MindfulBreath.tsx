@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
-import { Bell, BellOff, Feather } from 'lucide-react';
+import { Bell, BellOff, Feather, Volume2, VolumeX } from 'lucide-react';
 import {
   ARRIVE_BREATH_SECONDS,
   BREATH_MODE_IDS,
@@ -13,9 +13,11 @@ import {
   type BreathPhase,
   type BreathPhaseInfo,
 } from '../hooks/useBreathCycle';
-import type { BreathMode, ThemeMode } from '../types';
+import { useMediaQuery } from '../hooks/useMediaQuery';
+import type { BreathMode, SoundLevels, ThemeMode } from '../types';
 import { formatClock } from '../utils/timerMath';
 import { sanitizeSvgId } from './assetCache';
+import { formatActiveSoundLabel } from './QuietFocus';
 import { SceneCanvas } from './SceneCanvas';
 
 export type BreathPurpose = 'arrive' | 'break' | 'urge' | 'mvd';
@@ -40,6 +42,9 @@ export interface MindfulBreathProps {
   onSkip: () => void;
   onBadDay?: () => void;
   primaryLabel?: string;
+  soundLevels?: SoundLevels;
+  defaultMinutes?: number;
+  onOpenSound?: () => void;
 }
 
 const DEFAULT_DURATIONS: Record<BreathPurpose, number> = {
@@ -145,8 +150,12 @@ export function MindfulBreath({
   onSkip,
   onBadDay,
   primaryLabel,
+  soundLevels,
+  defaultMinutes = 25,
+  onOpenSound,
 }: MindfulBreathProps) {
   const isDark = theme === 'dark';
+  const isDesktop = useMediaQuery('(min-width: 768px)');
   const headingId = useId();
   const ringGradientId = sanitizeSvgId(useId());
 
@@ -275,7 +284,7 @@ export function MindfulBreath({
   return (
     <section
       aria-labelledby={headingId}
-      className="mx-auto flex min-h-[100dvh] w-full max-w-md flex-col px-4 pt-[max(0.875rem,env(safe-area-inset-top,0px))] pb-[max(1.5rem,env(safe-area-inset-bottom,0px))]"
+      className="relative mx-auto flex min-h-[100dvh] w-full max-w-md flex-col px-4 pt-[max(0.875rem,env(safe-area-inset-top,0px))] pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] md:max-w-[1240px] md:px-6 md:pt-24 md:pb-8"
     >
       {/* Clean header */}
       <header className="mb-3 text-center">
@@ -518,7 +527,7 @@ export function MindfulBreath({
       </div>
 
       {/* Bottom warm dawn-gold pill + quiet secondary links */}
-      <div className="mt-4 flex flex-col items-center gap-2">
+      <div className="mt-4 flex flex-col items-center gap-2 md:mx-auto md:w-full md:max-w-[360px]">
         <button
           type="button"
           onClick={handlePrimaryAction}
@@ -531,30 +540,69 @@ export function MindfulBreath({
           {resolvedPrimaryLabel}
         </button>
 
-        <div className="flex flex-wrap items-center justify-center gap-2 text-[13px] text-muted">
+        {!isDesktop && (
+          <div className="flex flex-wrap items-center justify-center gap-2 text-[13px] text-muted">
+            <button
+              type="button"
+              onClick={onSkip}
+              className="inline-flex min-h-touch items-center rounded-pill px-3 font-medium text-muted transition-colors hover:text-ink active:scale-95"
+            >
+              or skip breath
+            </button>
+
+            {purpose === 'arrive' && onBadDay && (
+              <>
+                <span aria-hidden="true">·</span>
+                <button
+                  type="button"
+                  onClick={onBadDay}
+                  className="inline-flex min-h-touch items-center gap-1.5 rounded-pill px-3 font-medium text-muted transition-colors hover:text-ink active:scale-95"
+                >
+                  <Feather className="h-3.5 w-3.5 text-sage-text" aria-hidden="true" />
+                  <span>Bad day? Just 3 min</span>
+                </button>
+              </>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* Desktop 05 bottom corners: quick sound pills (left) + quiet skip link (right) */}
+      {isDesktop && (
+        <div className="mt-6 flex w-full items-center justify-between gap-4">
+          <div>
+            {soundLevels && onOpenSound && (() => {
+              const label = formatActiveSoundLabel(soundLevels);
+              const muted = label === 'sound off';
+              return (
+                <button
+                  type="button"
+                  onClick={onOpenSound}
+                  aria-label={`Sound settings: ${label}`}
+                  className="glass-pill inline-flex min-h-touch items-center gap-2 rounded-pill px-4 text-[13px] font-medium text-ink transition-transform active:scale-95"
+                >
+                  {muted ? (
+                    <VolumeX className="h-4 w-4 text-muted" aria-hidden="true" />
+                  ) : (
+                    <Volume2 className="h-4 w-4 text-sage-text" aria-hidden="true" />
+                  )}
+                  <span>{label}</span>
+                </button>
+              );
+            })()}
+          </div>
+
           <button
             type="button"
             onClick={onSkip}
-            className="inline-flex min-h-touch items-center rounded-pill px-3 font-medium text-muted transition-colors hover:text-ink active:scale-95"
+            className="inline-flex min-h-touch items-center rounded-pill px-3 text-[13px] font-medium text-muted transition-colors hover:text-ink active:scale-95"
           >
-            or skip breath
+            {purpose === 'arrive'
+              ? `Skip breath → Start ${defaultMinutes}m`
+              : 'or skip breath'}
           </button>
-
-          {purpose === 'arrive' && onBadDay && (
-            <>
-              <span aria-hidden="true">·</span>
-              <button
-                type="button"
-                onClick={onBadDay}
-                className="inline-flex min-h-touch items-center gap-1.5 rounded-pill px-3 font-medium text-muted transition-colors hover:text-ink active:scale-95"
-              >
-                <Feather className="h-3.5 w-3.5 text-sage-text" aria-hidden="true" />
-                <span>Bad day? Just 3 min</span>
-              </button>
-            </>
-          )}
         </div>
-      </div>
+      )}
     </section>
   );
 }

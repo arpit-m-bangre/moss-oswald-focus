@@ -4,6 +4,7 @@ import type {
   BreathMode,
   CharmDefinition,
   CharmId,
+  DesktopLayoutMode,
   EnergyLevel,
   SessionMode,
   SoundLevels,
@@ -48,6 +49,11 @@ export const SESSION_MODES: readonly SessionMode[] = [
 ];
 
 export const BREATH_MODE_IDS: readonly BreathMode[] = ['calm', 'stress'];
+
+export const DESKTOP_LAYOUT_MODES: readonly DesktopLayoutMode[] = [
+  'sanctuary',
+  'bento',
+];
 
 export const THOUGHT_STATUSES: readonly ThoughtStatus[] = [
   'parked',
@@ -259,6 +265,7 @@ export function createDefaultSettings(): AppSettings {
     returnGuardEnabled: true,
     trustReminderEnabled: true,
     dailyGoalMinutes: DEFAULT_DAILY_GOAL_MINUTES,
+    desktopLayout: 'sanctuary',
   };
 }
 

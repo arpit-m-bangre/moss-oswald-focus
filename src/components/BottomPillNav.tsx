@@ -39,7 +39,7 @@ function BottomPillNavInner({
   return (
     <nav
       aria-label="Main navigation"
-      className={`pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center px-4 pb-[max(0.875rem,env(safe-area-inset-bottom,0px))] ${
+      className={`pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center px-4 pb-[max(0.875rem,env(safe-area-inset-bottom,0px))] md:hidden ${
         reducedMotion ? '' : 'animate-fade-in'
       }`}
     >

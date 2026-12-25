@@ -4,6 +4,8 @@ export type EnergyLevel = 'heavy' | 'cloudy' | 'clear';
 
 export type ThemeMode = 'light' | 'dark';
 
+export type DesktopLayoutMode = 'sanctuary' | 'bento';
+
 export type SessionMode = 'timer' | 'starter' | 'stopwatch' | 'urge' | 'mvd';
 
 export type BreathMode = 'calm' | 'stress';
@@ -80,6 +82,7 @@ export interface AppSettings {
   returnGuardEnabled: boolean;
   trustReminderEnabled: boolean;
   dailyGoalMinutes?: number;
+  desktopLayout?: DesktopLayoutMode;
 }
 
 export interface AppStateData {
